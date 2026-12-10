@@ -48,9 +48,12 @@ def save_resources():
     ]
 
     for name, path, history_file, results_file in models:
-        with open(RESULTS_DIR / history_file,
-                  encoding="utf-8") as file:
-            history = json.load(file)
+        history = {}
+        history_path = RESULTS_DIR / history_file
+
+        if history_path.exists():
+            with open(history_path, encoding="utf-8") as file:
+                history = json.load(file)
 
         with open(RESULTS_DIR / results_file,
                   encoding="utf-8") as file:
@@ -58,7 +61,7 @@ def save_resources():
 
         resource = {
             "model": name,
-            "training_time_sec": history["training_time"],
+            "training_time_sec": history.get("training_time"),
             "peak_memory_mb": history.get("peak_memory_mb"),
             "model_size_mb": path.stat().st_size / 1024**2,
             "mean_attack_time_sec": sum(
@@ -73,10 +76,12 @@ def save_resources():
         resources.append(resource)
 
         print(f"\n{name}")
-        print(
-            f"Время обучения: "
-            f"{resource['training_time_sec']:.2f} сек."
-        )
+        
+        if resource["training_time_sec"] is not None:
+            print(
+                f"Время обучения: "
+                f"{resource['training_time_sec']:.2f} сек."
+            )
 
         if resource["peak_memory_mb"] is not None:
             print(

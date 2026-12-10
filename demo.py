@@ -44,7 +44,7 @@ def main():
     dataset = datasets.CIFAR10(
         root=DATA_DIR,
         train=False,
-        download=False,
+        download=True,
         transform=transforms.ToTensor()
     )
 

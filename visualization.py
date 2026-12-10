@@ -23,6 +23,10 @@ def save_plot(filename):
 
 def plot_training():
     """Графики обучения исходной модели."""
+
+    if not (RESULTS_DIR / "training_history.json").exists():
+        return
+    
     history = load_results("training_history.json")
     epochs = range(1, len(history["loss"]) + 1)
 
@@ -108,6 +112,13 @@ def plot_attack():
 
 def plot_defense():
     """Сравнение результатов дополнительного обучения."""
+    
+    if not (RESULTS_DIR / "defense_history.json").exists():
+        return
+
+    if not (RESULTS_DIR / "control_history.json").exists():
+        return
+
     protected = load_results("defense_history.json")
     control = load_results("control_history.json")
 

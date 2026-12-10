@@ -91,6 +91,7 @@ def statistical_analysis(attack_results, defense_results, control_results):
 
     for result, p_value in zip(results, corrected):
         result["corrected_p_value"] = float(p_value)
+        result["p_value_underflow"] = bool(p_value == 0)
         result["significant"] = bool(p_value < ALPHA)
 
         p_text = f"{p_value:.4e}" if p_value > 0 else "< 1e-300"
