@@ -50,24 +50,31 @@ def plot_training():
 
 
 def plot_attack():
-    """Сравнение моделей и оценка искажений."""
+    """Сравнение устойчивости моделей и оценка искажений."""
     baseline = load_results("attack_results.json")
     protected = load_results("defense_results.json")
+    control = load_results("control_results.json")
 
     eps = [round(item["epsilon"] * 255) for item in baseline]
 
-    baseline_accuracy = [
-        item["accuracy"] * 100 for item in baseline
-    ]
-    protected_accuracy = [
-        item["accuracy"] * 100 for item in protected
-    ]
-
     plt.figure(figsize=(8, 5))
-    plt.plot(eps, baseline_accuracy,
-             marker="o", label="Без защиты")
-    plt.plot(eps, protected_accuracy,
-             marker="o", label="С защитой")
+
+    plt.plot(
+        eps,
+        [item["accuracy"] * 100 for item in baseline],
+        marker="o", label="Исходная модель"
+    )
+    plt.plot(
+        eps,
+        [item["accuracy"] * 100 for item in protected],
+        marker="o", label="Защищённая модель"
+    )
+    plt.plot(
+        eps,
+        [item["accuracy"] * 100 for item in control],
+        marker="s", label="Контрольная модель"
+    )
+
     plt.xlabel("Интенсивность атаки (epsilon × 255)")
     plt.ylabel("Точность, %")
     plt.title("Устойчивость моделей к атаке FGSM")
@@ -78,16 +85,18 @@ def plot_attack():
     save_plot("attack_accuracy.png")
 
     plt.figure(figsize=(8, 5))
-    plt.plot(
-        eps,
-        [item["mean_distortion"] * 255 for item in baseline],
-        marker="o", label="Без защиты"
-    )
-    plt.plot(
-        eps,
-        [item["mean_distortion"] * 255 for item in protected],
-        marker="s", linestyle="--", label="С защитой"
-    )
+
+    for results, name in [
+        (baseline, "Исходная модель"),
+        (protected, "Защищённая модель"),
+        (control, "Контрольная модель")
+    ]:
+        plt.plot(
+            eps,
+            [item["mean_distortion"] * 255 for item in results],
+            marker="o", label=name
+        )
+
     plt.xlabel("Интенсивность атаки (epsilon × 255)")
     plt.ylabel("Среднее изменение канала (шкала 0–255)")
     plt.title("Величина искажения изображений")
@@ -98,20 +107,30 @@ def plot_attack():
 
 
 def plot_defense():
-    """График дополнительного обучения модели."""
-    history = load_results("defense_history.json")
-    epochs = range(1, len(history["loss"]) + 1)
+    """Сравнение результатов дополнительного обучения."""
+    protected = load_results("defense_history.json")
+    control = load_results("control_history.json")
+
+    epochs = range(1, len(protected["loss"]) + 1)
 
     plt.figure(figsize=(8, 5))
+
     plt.plot(
         epochs,
-        [acc * 100 for acc in history["val_accuracy"]],
-        marker="o"
+        [acc * 100 for acc in protected["val_accuracy"]],
+        marker="o", label="Защищённая модель"
     )
+    plt.plot(
+        epochs,
+        [acc * 100 for acc in control["val_accuracy"]],
+        marker="s", label="Контрольная модель"
+    )
+
     plt.xlabel("Эпоха")
     plt.ylabel("Точность, %")
-    plt.title("Точность на валидации при защитном дообучении")
+    plt.title("Точность на валидации при дообучении")
     plt.xticks(epochs)
+    plt.legend()
     plt.grid(alpha=0.3)
     save_plot("defense_training.png")
 

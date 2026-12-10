@@ -26,14 +26,17 @@ def compare_predictions(first, second):
     }
 
 
-def statistical_analysis(attack_results, defense_results):
-    """Проверка влияния атаки и эффективности защиты."""
+def statistical_analysis(attack_results, defense_results, control_results):
+    """Статистическое сравнение трёх моделей."""
     results = []
 
     baseline_clean = attack_results[0]["correct_predictions"]
     protected_clean = defense_results[0]["correct_predictions"]
+    control_clean = control_results[0]["correct_predictions"]
 
-    for attack, defense in zip(attack_results, defense_results):
+    for attack, defense, control in zip(
+        attack_results, defense_results, control_results
+    ):
         epsilon = attack["epsilon"]
 
         if epsilon == 0:
@@ -51,8 +54,23 @@ def statistical_analysis(attack_results, defense_results):
                 defense["correct_predictions"]
             ),
             (
+                "Влияние атаки на контрольную модель",
+                control_clean,
+                control["correct_predictions"]
+            ),
+            (
                 "Эффективность защиты",
                 attack["correct_predictions"],
+                defense["correct_predictions"]
+            ),
+            (
+                "Влияние обычного дообучения",
+                attack["correct_predictions"],
+                control["correct_predictions"]
+            ),
+            (
+                "Защищённая модель против контрольной",
+                control["correct_predictions"],
                 defense["correct_predictions"]
             )
         ]
@@ -75,11 +93,13 @@ def statistical_analysis(attack_results, defense_results):
         result["corrected_p_value"] = float(p_value)
         result["significant"] = bool(p_value < ALPHA)
 
+        p_text = f"{p_value:.4e}" if p_value > 0 else "< 1e-300"
+
         print(
             f"{result['experiment']} | "
             f"Epsilon: {result['epsilon']:.4f} | "
             f"Разница: {result['accuracy_difference'] * 100:+.2f} п.п. | "
-            f"p-value: {p_value:.4e} | "
+            f"p-value: {p_text} | "
             f"Значимо: {'да' if result['significant'] else 'нет'}"
         )
 

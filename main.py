@@ -1,6 +1,9 @@
 import json
 import torch
 
+from config import CONTROL_MODEL_PATH
+from control import train_control
+
 from config import (
     DEVICE, RESULTS_DIR, BASELINE_MODEL_PATH, EPSILONS
 )
@@ -124,12 +127,66 @@ def main():
     with open(RESULTS_DIR / "defense_results.json", "w",
               encoding="utf-8") as file:
         json.dump(defense_results, file, indent=4)
+    
+    # Обучение контрольной модели
+    control_model = deepcopy(model)
+
+    if CONTROL_MODEL_PATH.exists():
+        print("\nЗагрузка контрольной модели")
+        control_model.load_state_dict(
+            torch.load(
+                CONTROL_MODEL_PATH,
+                map_location=DEVICE,
+                weights_only=True
+            )
+        )
+    else:
+        print("\nДополнительное обучение контрольной модели")
+
+        set_seed()
+        control_loader, control_val_loader, _ = get_dataloaders()
+
+        history = train_control(
+            control_model, control_loader, control_val_loader
+        )
+
+        with open(RESULTS_DIR / "control_history.json", "w",
+                  encoding="utf-8") as file:
+            json.dump(history, file, indent=4)
+
+    accuracy = evaluate(control_model, test_loader)
+    print(f"\nТочность контрольной модели: {accuracy:.2%}")
+
+    print("\nАтака на контрольную модель")
+    control_results = []
+
+    for epsilon in EPSILONS:
+        accuracy, distortion, predictions = evaluate_attack(
+            control_model, test_loader, epsilon
+        )
+
+        control_results.append({
+            "epsilon": epsilon,
+            "accuracy": accuracy,
+            "mean_distortion": distortion,
+            "correct_predictions": predictions
+        })
+
+        print(
+            f"Epsilon: {epsilon:.4f} | "
+            f"Точность: {accuracy:.2%} | "
+            f"Искажение: {distortion:.4f}"
+        )
+
+    with open(RESULTS_DIR / "control_results.json", "w",
+              encoding="utf-8") as file:
+        json.dump(control_results, file, indent=4)
 
     # Статистический анализ
     print("\nСтатистический анализ")
 
     statistics = statistical_analysis(
-        attack_results, defense_results
+        attack_results, defense_results, control_results
     )
 
     with open(RESULTS_DIR / "statistics.json", "w",
