@@ -1,0 +1,272 @@
+[
+    {
+        "table": [
+            [
+                4690,
+                2889
+            ],
+            [
+                0,
+                2421
+            ]
+        ],
+        "accuracy_difference": -0.28890000000000005,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0438\u0441\u0445\u043e\u0434\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.00392156862745098,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                5462,
+                2289
+            ],
+            [
+                0,
+                2249
+            ]
+        ],
+        "accuracy_difference": -0.2289,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.00392156862745098,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                4029,
+                661
+            ],
+            [
+                1433,
+                3877
+            ]
+        ],
+        "accuracy_difference": 0.07720000000000005,
+        "p_value": 3.5992516182892336e-65,
+        "experiment": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0449\u0438\u0442\u044b",
+        "epsilon": 0.00392156862745098,
+        "corrected_p_value": 3.5992516182892336e-65,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                2751,
+                4828
+            ],
+            [
+                0,
+                2421
+            ]
+        ],
+        "accuracy_difference": -0.4828,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0438\u0441\u0445\u043e\u0434\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.00784313725490196,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                4081,
+                3670
+            ],
+            [
+                0,
+                2249
+            ]
+        ],
+        "accuracy_difference": -0.367,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.00784313725490196,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                2347,
+                404
+            ],
+            [
+                1734,
+                5515
+            ]
+        ],
+        "accuracy_difference": 0.133,
+        "p_value": 1.6759830735876885e-195,
+        "experiment": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0449\u0438\u0442\u044b",
+        "epsilon": 0.00784313725490196,
+        "corrected_p_value": 3.351966147175377e-195,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                1054,
+                6525
+            ],
+            [
+                0,
+                2421
+            ]
+        ],
+        "accuracy_difference": -0.6525000000000001,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0438\u0441\u0445\u043e\u0434\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.01568627450980392,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                2903,
+                4848
+            ],
+            [
+                0,
+                2249
+            ]
+        ],
+        "accuracy_difference": -0.4848,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.01568627450980392,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                855,
+                199
+            ],
+            [
+                2048,
+                6898
+            ]
+        ],
+        "accuracy_difference": 0.1849,
+        "p_value": 0.0,
+        "experiment": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0449\u0438\u0442\u044b",
+        "epsilon": 0.01568627450980392,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                243,
+                7336
+            ],
+            [
+                1,
+                2420
+            ]
+        ],
+        "accuracy_difference": -0.7335,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0438\u0441\u0445\u043e\u0434\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.03137254901960784,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                4415,
+                3336
+            ],
+            [
+                313,
+                1936
+            ]
+        ],
+        "accuracy_difference": -0.3023,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.03137254901960784,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                217,
+                27
+            ],
+            [
+                4511,
+                5245
+            ]
+        ],
+        "accuracy_difference": 0.4484,
+        "p_value": 0.0,
+        "experiment": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0449\u0438\u0442\u044b",
+        "epsilon": 0.03137254901960784,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                85,
+                7494
+            ],
+            [
+                1,
+                2420
+            ]
+        ],
+        "accuracy_difference": -0.7493,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0438\u0441\u0445\u043e\u0434\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.06274509803921569,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                3633,
+                4118
+            ],
+            [
+                382,
+                1867
+            ]
+        ],
+        "accuracy_difference": -0.3736,
+        "p_value": 0.0,
+        "experiment": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u0442\u0430\u043a\u0438 \u043d\u0430 \u0437\u0430\u0449\u0438\u0449\u0451\u043d\u043d\u0443\u044e \u043c\u043e\u0434\u0435\u043b\u044c",
+        "epsilon": 0.06274509803921569,
+        "corrected_p_value": 0.0,
+        "significant": true
+    },
+    {
+        "table": [
+            [
+                76,
+                10
+            ],
+            [
+                3939,
+                5975
+            ]
+        ],
+        "accuracy_difference": 0.3929,
+        "p_value": 0.0,
+        "experiment": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0449\u0438\u0442\u044b",
+        "epsilon": 0.06274509803921569,
+        "corrected_p_value": 0.0,
+        "significant": true
+    }
+]
