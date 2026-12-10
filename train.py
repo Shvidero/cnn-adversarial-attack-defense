@@ -1,3 +1,5 @@
+import time
+
 import random
 import numpy as np
 import torch
@@ -57,6 +59,15 @@ def train_model(model, train_loader, val_loader):
     best_accuracy = -1
     MODELS_DIR.mkdir(exist_ok=True)
 
+    # Начало измерения вычислительных ресурсов
+    if DEVICE.type == "cuda":
+        torch.cuda.synchronize()
+        initial_memory = torch.cuda.memory_allocated()
+        torch.cuda.reset_peak_memory_stats()
+
+    start = time.perf_counter()
+
+
     for epoch in range(EPOCHS):
         model.train()
         total_loss = 0
@@ -104,4 +115,20 @@ def train_model(model, train_loader, val_loader):
                    weights_only=True)
     )
 
+    if DEVICE.type == "cuda":
+        torch.cuda.synchronize()
+        history["peak_memory_mb"] = (
+            torch.cuda.max_memory_allocated() - initial_memory
+        ) / 1024**2
+
+    history["training_time"] = time.perf_counter() - start
+
+    print(f"Время обучения: {history['training_time']:.2f} сек.")
+
+    if "peak_memory_mb" in history:
+        print(
+            f"Пиковая видеопамять: "
+            f"{history['peak_memory_mb']:.2f} МиБ"
+        )
+        
     return history

@@ -1,3 +1,4 @@
+import time
 import json
 import torch
 
@@ -19,6 +20,82 @@ from defense import train_defense
 from evaluation import statistical_analysis
 
 from visualization import plot_results
+
+
+def save_resources():
+    """Сохранение вычислительных затрат моделей."""
+    resources = []
+
+    models = [
+        (
+            "Исходная модель",
+            BASELINE_MODEL_PATH,
+            "training_history.json",
+            "attack_results.json"
+        ),
+        (
+            "Защищённая модель",
+            PROTECTED_MODEL_PATH,
+            "defense_history.json",
+            "defense_results.json"
+        ),
+        (
+            "Контрольная модель",
+            CONTROL_MODEL_PATH,
+            "control_history.json",
+            "control_results.json"
+        )
+    ]
+
+    for name, path, history_file, results_file in models:
+        with open(RESULTS_DIR / history_file,
+                  encoding="utf-8") as file:
+            history = json.load(file)
+
+        with open(RESULTS_DIR / results_file,
+                  encoding="utf-8") as file:
+            results = json.load(file)
+
+        resource = {
+            "model": name,
+            "training_time_sec": history["training_time"],
+            "peak_memory_mb": history.get("peak_memory_mb"),
+            "model_size_mb": path.stat().st_size / 1024**2,
+            "mean_attack_time_sec": sum(
+                item["attack_time"]
+                for item in results
+                if item["epsilon"] > 0
+            ) / sum(
+                item["epsilon"] > 0 for item in results
+            )
+        }
+
+        resources.append(resource)
+
+        print(f"\n{name}")
+        print(
+            f"Время обучения: "
+            f"{resource['training_time_sec']:.2f} сек."
+        )
+
+        if resource["peak_memory_mb"] is not None:
+            print(
+                f"Пиковая видеопамять: "
+                f"{resource['peak_memory_mb']:.2f} МиБ"
+            )
+
+        print(
+            f"Размер модели: "
+            f"{resource['model_size_mb']:.2f} МиБ"
+        )
+        print(
+            f"Среднее время атаки и оценки: "
+            f"{resource['mean_attack_time_sec']:.2f} сек."
+        )
+
+    with open(RESULTS_DIR / "resources.json", "w",
+              encoding="utf-8") as file:
+        json.dump(resources, file, indent=4, ensure_ascii=False)
 
 
 def main():
@@ -56,15 +133,27 @@ def main():
     attack_results = []
 
     for epsilon in EPSILONS:
+        
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        start = time.perf_counter()
+
         accuracy, distortion, predictions = evaluate_attack(
             model, test_loader, epsilon
         )
+
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        attack_time = time.perf_counter() - start
 
         attack_results.append({
             "epsilon": epsilon,
             "accuracy": accuracy,
             "mean_distortion": distortion,
-            "correct_predictions": predictions
+            "correct_predictions": predictions,
+            "attack_time": attack_time,
         })
 
         print(
@@ -91,8 +180,12 @@ def main():
         )
     else:
         print("\nДообучение модели для защиты")
+
+        set_seed()
+        defense_loader, defense_val_loader, _ = get_dataloaders()
+
         history = train_defense(
-            protected_model, train_loader, val_loader
+            protected_model, defense_loader, defense_val_loader
         )
 
         with open(RESULTS_DIR / "defense_history.json", "w",
@@ -107,15 +200,27 @@ def main():
     defense_results = []
 
     for epsilon in EPSILONS:
+
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        start = time.perf_counter()
+
         accuracy, distortion, predictions = evaluate_attack(
             protected_model, test_loader, epsilon
         )
+
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        attack_time = time.perf_counter() - start
 
         defense_results.append({
             "epsilon": epsilon,
             "accuracy": accuracy,
             "mean_distortion": distortion,
-            "correct_predictions": predictions
+            "correct_predictions": predictions,
+            "attack_time": attack_time
         })
 
         print(
@@ -161,15 +266,27 @@ def main():
     control_results = []
 
     for epsilon in EPSILONS:
+
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        start = time.perf_counter()
+
         accuracy, distortion, predictions = evaluate_attack(
             control_model, test_loader, epsilon
         )
+
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+
+        attack_time = time.perf_counter() - start
 
         control_results.append({
             "epsilon": epsilon,
             "accuracy": accuracy,
             "mean_distortion": distortion,
-            "correct_predictions": predictions
+            "correct_predictions": predictions,
+            "attack_time": attack_time
         })
 
         print(
@@ -200,6 +317,9 @@ def main():
 
     print("Результаты сохранены в папке results")
 
+    print("\nСравнение вычислительных ресурсов")
+    save_resources()
 
+    
 if __name__ == "__main__":
     main()

@@ -1,0 +1,23 @@
+[
+    {
+        "model": "Исходная модель",
+        "training_time_sec": 76.39246780000394,
+        "peak_memory_mb": 83.02490234375,
+        "model_size_mb": 1.3729772567749023,
+        "mean_attack_time_sec": 1.4850227399845608
+    },
+    {
+        "model": "Защищённая модель",
+        "training_time_sec": 51.35638630000176,
+        "peak_memory_mb": 94.52783203125,
+        "model_size_mb": 1.373006820678711,
+        "mean_attack_time_sec": 1.478050719993189
+    },
+    {
+        "model": "Контрольная модель",
+        "training_time_sec": 41.873342200007755,
+        "peak_memory_mb": 92.15234375,
+        "model_size_mb": 1.3724594116210938,
+        "mean_attack_time_sec": 1.4676619000150821
+    }
+]

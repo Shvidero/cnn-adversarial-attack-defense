@@ -24,6 +24,7 @@ def train_control(model, train_loader, val_loader):
 
     if DEVICE.type == "cuda":
         torch.cuda.synchronize()
+        initial_memory = torch.cuda.memory_allocated()
         torch.cuda.reset_peak_memory_stats()
 
     start = time.perf_counter()
@@ -66,8 +67,8 @@ def train_control(model, train_loader, val_loader):
     if DEVICE.type == "cuda":
         torch.cuda.synchronize()
         history["peak_memory_mb"] = (
-            torch.cuda.max_memory_allocated() / 1024**2
-        )
+            torch.cuda.max_memory_allocated() - initial_memory
+        ) / 1024**2
 
     history["training_time"] = time.perf_counter() - start
 
